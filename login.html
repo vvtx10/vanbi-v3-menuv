@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bin Account</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #08090d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  color: #111;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 20px;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#e9ebf2,#c9ced9);
+  box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+  width: 105px;
+  height: 105px;
+  margin: auto;
+  border-radius: 28px;
+  background: linear-gradient(145deg,#101522,#303b50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #65aaff;
+  font-size: 30px;
+  font-weight: 900;
+  box-shadow: 0 8px 20px #0003;
+}
+
+h1 {
+  text-align: center;
+  font-size: 36px;
+  letter-spacing: 8px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #626875;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.login-box {
+  padding: 20px;
+  border-radius: 25px;
+  background: #ffffffa8;
+  border: 1px solid white;
+  backdrop-filter: blur(15px);
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  background: #f5f5f8;
+  border: 1px solid #d5d7df;
+  border-radius: 16px;
+  padding: 17px 13px;
+  margin-bottom: 14px;
+}
+
+.input-box span {
+  color: #386bdc;
+  margin-right: 12px;
+}
+
+.input-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+}
+
+.eye {
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.remember {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+.remember input {
+  width: 22px;
+  height: 22px;
+  accent-color: #386bdc;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 19px;
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(120deg,#386bdc,#83a4f5);
+  cursor: pointer;
+}
+
+.status {
+  padding: 17px;
+  margin-top: 16px;
+  border-radius: 15px;
+  background: #d9eee5;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+}
+
+.status.error {
+  background: #f7dddd;
+  color: #a32626;
+}
+
+.support, .buy {
+  width: 100%;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 40px;
+  border: 1px solid white;
+  background: #ffffffaa;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.buy {
+  width: auto;
+  display: block;
+  margin: 15px auto;
+  padding: 16px 30px;
+}
+
+#menu {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #ffffffb8;
+}
+
+.menu-item {
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: #e5eaf5;
+  font-weight: bold;
+}
+
+.small {
+  text-align: center;
+  color: #737987;
+  font-size: 11px;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">Bin</div>
+
+  <h1>Bin</h1>
+  <div class="subtitle">ACCOUNT LOGIN</div>
+
+  <div class="login-box" id="loginPanel">
+
+    <div class="input-box">
+      <span>👤</span>
+      <input id="username"
+        type="text"
+        placeholder="Tài khoản"
+        autocomplete="username">
+    </div>
+
+    <div class="input-box">
+      <span>🔒</span>
+      <input id="password"
+        type="password"
+        placeholder="Mật khẩu"
+        autocomplete="current-password">
+
+      <button class="eye" onclick="togglePassword()">
+        ◉
+      </button>
+    </div>
+
+    <div class="remember">
+      <span>Ghi nhớ tài khoản trên thiết bị này</span>
+      <input type="checkbox" id="remember">
+    </div>
+
+    <button class="login-btn" onclick="login()">
+      ĐĂNG NHẬP
+    </button>
+
+    <div class="status" id="status">
+      Nhập tài khoản và mật khẩu để tiếp tục.
+    </div>
+
+  </div>
+
+  <button class="support" onclick="contactSupport()">
+    ● CONTACT SUPPORT
+  </button>
+
+  <button class="buy" onclick="buyKey()">
+    🔑 BUY NOX KEY
+  </button>
+
+  <div id="menu">
+    <h2>NOX MENU</h2>
+    <div class="menu-item">⚙️ Cài đặt</div>
+    <div class="menu-item">🔑 Thông tin tài khoản</div>
+    <div class="menu-item">📋 Trạng thái License</div>
+    <button class="login-btn" onclick="logout()">
+      ĐĂNG XUẤT
+    </button>
+  </div>
+
+  <div class="small">
+    NOX ACCOUNT SYSTEM
+  </div>
+
+</div>
+
+<script>
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+const remember = document.getElementById("remember");
+const statusBox = document.getElementById("status");
+
+// Khôi phục tên tài khoản đã lưu
+username.value = localStorage.getItem("nox_user") || "";
+remember.checked = !!username.value;
+
+function togglePassword() {
+  password.type =
+    password.type === "password" ? "text" : "password";
+}
+
+function showStatus(message, error = false) {
+  statusBox.textContent = message;
+  statusBox.className = error
+    ? "status error"
+    : "status";
+}
+
+async function login() {
+  const user = username.value.trim();
+  const pass = password.value;
+
+  if (!user || !pass) {
+    showStatus("Vui lòng nhập đầy đủ tài khoản và mật khẩu!", true);
+    return;
+  }
+
+  if (remember.checked) {
+    localStorage.setItem("nox_user", user);
+  } else {
+    localStorage.removeItem("nox_user");
+  }
+
+  showStatus("Đang kết nối máy chủ xác minh...");
+
+  // Thay URL bên dưới bằng API server thật của bạn.
+  const API_URL = "";
+
+  if (!API_URL) {
+    showStatus(
+      "Chưa kết nối máy chủ. Hãy cấu hình API xác thực NOX.",
+      true
+    );
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL + "/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        username: user,
+        password: pass
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      showStatus(result.message || "Tài khoản hoặc mật khẩu không đúng!", true);
+      return;
+    }
+
+    document.getElementById("loginPanel").style.display = "none";
+    document.getElementById("menu").style.display = "block";
+    showStatus("Đăng nhập thành công!");
+  } catch (error) {
+    showStatus("Không thể kết nối máy chủ!", true);
+  }
+}
+
+function logout() {
+  document.getElementById("loginPanel").style.display = "block";
+  document.getElementById("menu").style.display = "none";
+  password.value = "";
+  showStatus("Bạn đã đăng xuất.");
+}
+
+function contactSupport() {
+  alert("Bạn hãy thêm đường dẫn hỗ trợ NOX tại đây.");
+}
+
+function buyKey() {
+  alert("Bạn hãy thêm đường dẫn mua Key tại đây.");
+}
+</script>
+
+</body>
+</html>
