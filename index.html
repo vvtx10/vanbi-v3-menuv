@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>VANBI V3 PRO • AIM CONTROL</title>
+<style>
+:root{--red:#ff294f;--bg:#090a0f;--panel:#14151d;--muted:#9698a8;--line:#292b36}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#35111b 0,#101018 34%,#08090d 70%);color:#f6f6fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:18px 15px 35px}.top{display:flex;align-items:center;gap:12px;margin:10px 0 20px}
+.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#ff355b,#7b1027);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 28px #ff294f55}
+h1{font-size:20px;margin:0;letter-spacing:1px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.hero{border:1px solid #5b2030;background:linear-gradient(135deg,#231019,#15151d 65%);padding:17px;border-radius:20px;box-shadow:0 12px 35px #0005;margin-bottom:15px}
+.herohead{display:flex;justify-content:space-between;align-items:center}.pill{font-size:11px;border:1px solid #713143;color:#ff8ba2;padding:5px 9px;border-radius:20px}
+.big{font-weight:900;font-size:24px;letter-spacing:.5px;margin:9px 0 4px}.desc{color:#b8b9c7;font-size:12px;line-height:1.5}
+.card{background:linear-gradient(145deg,#171821,#111219);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.label{font-size:14px;font-weight:700}.hint{font-size:11px;color:var(--muted);margin-top:3px}
+.toggle{width:48px;height:27px;border-radius:30px;border:0;background:#393b47;position:relative;cursor:pointer;flex:none;transition:.2s}.toggle:after{content:"";position:absolute;width:21px;height:21px;top:3px;left:3px;background:#fff;border-radius:50%;transition:.2s}.toggle.on{background:var(--red);box-shadow:0 0 14px #ff294f66}.toggle.on:after{left:24px}
+.range{width:100%;accent-color:var(--red);margin:14px 0 4px}.value{font-size:13px;color:#ff8197;font-weight:800;min-width:35px;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smallcard{background:#101119;border:1px solid #292b36;border-radius:14px;padding:12px}
+.smallcard label{font-size:12px;color:#c9cad4}.smallcard input{width:100%;margin-top:9px;accent-color:var(--red)}
+.btn{border:1px solid #78233a;background:linear-gradient(90deg,#d81e43,#8f1730);color:white;border-radius:13px;padding:12px 14px;font-weight:800;width:100%;margin-top:10px;cursor:pointer}
+.status{color:#8ee5b0;font-size:11px;margin-top:8px}.foot{text-align:center;color:#777988;font-size:11px;line-height:1.6;margin-top:20px}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px #ff294f25}50%{box-shadow:0 0 24px #ff294f55}}
+.hero{animation:pulse 3s infinite}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">VB</div><div><h1>VANBI V3 PRO</h1><div class="sub">AIM CONTROL • GAMING PANEL</div></div></header>
+<section class="hero"><div class="herohead"><span class="pill">VIP UI • V3</span><span style="color:#ff8197;font-size:12px">● PANEL READY</span></div><div class="big">CONTROL CENTER</div><div class="desc">Bảng tùy chỉnh độ nhạy và thao tác chơi game. Các giá trị chỉ lưu trong trình duyệt, không can thiệp vào game.</div></section>
+<section class="card"><div class="row"><div><div class="label">Quick Drag Preset</div><div class="hint">Bật/tắt preset gợi ý thao tác vuốt</div></div><button class="toggle on" aria-label="Quick Drag toggle" onclick="toggle(this)"></button></div></section>
+<section class="card"><div class="row"><div><div class="label">Sensitivity Profile</div><div class="hint">Độ nhạy tổng — thông số tham khảo</div></div><span class="value" id="sensv">185</span></div><input class="range" type="range" min="0" max="200" value="185" oninput="sensv.textContent=this.value"><div class="hint">Kéo thanh để điều chỉnh giá trị gợi ý.</div></section>
+<section class="card"><div class="label" style="margin-bottom:12px">Scope Sensitivity</div><div class="grid">
+<div class="smallcard"><label>Red Dot <b class="value" id="rdv">180</b></label><input type="range" min="0" max="200" value="180" oninput="rdv.textContent=this.value"></div>
+<div class="smallcard"><label>2× Scope <b class="value" id="twov">170</b></label><input type="range" min="0" max="200" value="170" oninput="twov.textContent=this.value"></div>
+<div class="smallcard"><label>4× Scope <b class="value" id="fourv">155</b></label><input type="range" min="0" max="200" value="155" oninput="fourv.textContent=this.value"></div>
+<div class="smallcard"><label>Sniper <b class="value" id="snv">95</b></label><input type="range" min="0" max="200" value="95" oninput="snv.textContent=this.value"></div>
+</div></section>
+<section class="card"><div class="row"><div><div class="label">HUD / Fire Button Notes</div><div class="hint">Hiện gợi ý bố trí nút thao tác</div></div><button class="toggle" onclick="toggle(this);document.getElementById('hud').hidden=!document.getElementById('hud').hidden"></button></div><div id="hud" hidden class="desc" style="margin-top:12px">• Chọn vị trí nút bắn thuận ngón cái/ngón trỏ.<br>• Thử kích thước nút trong phòng tập.<br>• Điều chỉnh HUD từng bước nhỏ, giữ bố cục ổn định vài trận.</div></section>
+<section class="card"><div class="row"><div><div class="label">Motion / Visual Effects</div><div class="hint">Hiệu ứng giao diện panel</div></div><button class="toggle on" onclick="toggle(this);document.querySelector('.hero').style.animation=this.classList.contains('on')?'pulse 3s infinite':'none'"></button></div></section>
+<section class="card"><div class="row"><div><div class="label">Aimlockredy</div><div class="hint">Công tắc trạng thái trong panel demo</div></div><button class="toggle" onclick="toggle(this);saveExtra()" aria-label="Aimlockredy toggle"></button></div></section>
+<section class="card"><div class="row"><div><div class="label">Aimconttrol</div><div class="hint">Mở/đóng bảng điều khiển phụ</div></div><button class="toggle" onclick="toggle(this);document.getElementById('aimcontrol-extra').hidden=!document.getElementById('aimcontrol-extra').hidden;saveExtra()" aria-label="Aimconttrol toggle"></button></div><div id="aimcontrol-extra" hidden class="desc" style="margin-top:12px">Bảng phụ demo: dùng để tổ chức các thiết lập hiển thị và thao tác thủ công. Không điều khiển hoặc can thiệp vào game.</div></section>
+<section class="card"><div class="row"><div><div class="label">Vanbisensitivity</div><div class="hint">Thanh chỉnh riêng của mục sensitivity</div></div><span class="value" id="vanbisv">165</span></div><input id="vanbis-range" class="range" type="range" min="0" max="200" value="165" oninput="vanbisv.textContent=this.value;saveExtra()"></section>
+<section class="card"><div class="label">Phiên bản</div><div class="big" style="font-size:18px">ĐƯỢC TẠO BỞI VANBIVER3</div><div class="desc">VANBI V3 PRO • AIM CONTROL • UI BUILD 3.0</div></section>
+<button class="btn" onclick="saveSettings()">SAVE PANEL SETTINGS</button><div class="status" id="status"></div>
+<div class="foot">VANBI V3 PRO • UI DEMO<br>Không tự tác động Free Fire/Free Fire MAX, không có aimlock/aimbot. Các cài đặt lưu cục bộ trên trình duyệt.</div>
+</div>
+<script>
+function toggle(el){el.classList.toggle('on')}
+function saveExtra(){let extras={aimlockredy:document.querySelector('[aria-label="Aimlockredy toggle"]').classList.contains('on'),aimconttrol:document.querySelector('[aria-label="Aimconttrol toggle"]').classList.contains('on'),vanbisensitivity:document.getElementById('vanbis-range').value};localStorage.setItem('vanbiV3extra',JSON.stringify(extras))}
+function saveSettings(){const values={sensitivity:document.querySelector('.range').value,redDot:rdv.textContent,scope2:twov.textContent,scope4:fourv.textContent,sniper:snv.textContent};localStorage.setItem('vanbiV3',JSON.stringify(values));saveExtra();document.getElementById('status').textContent='Đã lưu thông số trên trình duyệt này.'}
+window.addEventListener('load',()=>{let s=localStorage.getItem('vanbiV3');if(s){try{let o=JSON.parse(s);document.querySelector('.range').value=o.sensitivity;sensv.textContent=o.sensitivity;rdv.textContent=o.redDot;twov.textContent=o.scope2;fourv.textContent=o.scope4;snv.textContent=o.sniper;document.querySelectorAll('.smallcard input')[0].value=o.redDot;document.querySelectorAll('.smallcard input')[1].value=o.scope2;document.querySelectorAll('.smallcard input')[2].value=o.scope4;document.querySelectorAll('.smallcard input')[3].value=o.sniper}catch(e){}}let ex=localStorage.getItem('vanbiV3extra');if(ex){try{let x=JSON.parse(ex);if(x.aimlockredy)document.querySelector('[aria-label=\"Aimlockredy toggle\"]').classList.add('on');if(x.aimconttrol){document.querySelector('[aria-label=\"Aimconttrol toggle\"]').classList.add('on');document.getElementById('aimcontrol-extra').hidden=false}document.getElementById('vanbis-range').value=x.vanbisensitivity||165;vanbisv.textContent=document.getElementById('vanbis-range').value}catch(e){}}});
+</script>
+</body>
+</html>
